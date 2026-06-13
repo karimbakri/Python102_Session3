@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Python 102 — Session 3 Exercise Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#0c0e14;--bg2:#111520;--bg3:#161b28;--card:#1a2030;
+  --border:#232a3a;--border2:#2a3348;
+  --teal:#00c9b1;--teal-dim:rgba(0,201,177,.12);
+  --orange:#f97316;--orange-dim:rgba(249,115,22,.12);
+  --yellow:#eab308;--yellow-dim:rgba(234,179,8,.1);
+  --text:#e8eaf0;--text2:#8b93a8;--text3:#4a5568;
+  --mono:'IBM Plex Mono',monospace;--sans:'Sora',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:15px;line-height:1.7;display:flex;min-height:100vh}
+
+/* SIDEBAR */
+#sidebar{width:240px;min-width:240px;background:var(--bg2);border-right:1px solid var(--border);position:sticky;top:0;height:100vh;overflow-y:auto;display:flex;flex-direction:column}
+.sidebar-header{padding:22px 18px 14px;border-bottom:1px solid var(--border)}
+.sidebar-header .course-tag{font-family:var(--mono);font-size:11px;color:var(--teal);letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px}
+.sidebar-header h1{font-size:14px;font-weight:600;color:var(--text);line-height:1.3}
+.sidebar-header .badge-row{display:flex;gap:6px;margin-top:8px}
+.badge{font-family:var(--mono);font-size:10px;padding:2px 7px;border-radius:4px;border:1px solid}
+.badge-teal{background:var(--teal-dim);color:var(--teal);border-color:rgba(0,201,177,.25)}
+.badge-orange{background:var(--orange-dim);color:var(--orange);border-color:rgba(249,115,22,.25)}
+nav{padding:14px 10px;flex:1}
+nav .nav-section{font-family:var(--mono);font-size:10px;color:var(--text3);letter-spacing:.12em;text-transform:uppercase;padding:0 8px;margin:14px 0 5px}
+nav a{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:8px;color:var(--text2);text-decoration:none;font-size:13px;transition:all .15s}
+nav a:hover{background:var(--bg3);color:var(--text)}
+nav a.active{background:var(--teal-dim);color:var(--teal);border:1px solid rgba(0,201,177,.2)}
+nav a .num{font-family:var(--mono);font-size:11px;width:20px;text-align:center;flex-shrink:0}
+nav a .diff-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.dot-easy{background:var(--teal)}
+.dot-med{background:var(--orange)}
+.sidebar-footer{padding:14px 18px;border-top:1px solid var(--border);font-size:12px;color:var(--text3)}
+.sidebar-footer span{color:var(--teal);font-family:var(--mono)}
+
+/* MAIN */
+#main{flex:1;overflow-y:auto;padding:40px 48px;max-width:920px}
+.page-header{margin-bottom:40px;padding-bottom:24px;border-bottom:1px solid var(--border)}
+.breadcrumb{font-family:var(--mono);font-size:11px;color:var(--text3);margin-bottom:10px}
+.breadcrumb span{color:var(--text2)}
+.page-header h2{font-size:26px;font-weight:700;color:var(--text);margin-bottom:6px}
+.page-header .subtitle{color:var(--text2);font-size:14px}
+.stats-row{display:flex;gap:12px;margin-top:16px;flex-wrap:wrap}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:8px 16px;font-size:12px;font-family:var(--mono);color:var(--text2)}
+.stat strong{color:var(--text)}
+
+/* EXERCISE CARD */
+.exercise{background:var(--card);border:1px solid var(--border);border-radius:14px;margin-bottom:32px;overflow:hidden;scroll-margin-top:24px}
+.ex-header{padding:20px 24px;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;gap:16px}
+.ex-num{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:14px;font-weight:600;flex-shrink:0}
+.ex-num-easy{background:var(--teal-dim);color:var(--teal);border:1px solid rgba(0,201,177,.25)}
+.ex-num-med{background:var(--orange-dim);color:var(--orange);border:1px solid rgba(249,115,22,.25)}
+.ex-meta{flex:1}
+.ex-meta h3{font-size:16px;font-weight:700;color:var(--text);margin-bottom:4px}
+.ex-meta .topic-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.topic-tag{font-family:var(--mono);font-size:10px;padding:2px 8px;border-radius:4px;background:var(--bg3);color:var(--text2);border:1px solid var(--border)}
+.diff-badge{font-family:var(--mono);font-size:11px;padding:4px 10px;border-radius:6px;flex-shrink:0;align-self:flex-start}
+.diff-easy{background:var(--teal-dim);color:var(--teal);border:1px solid rgba(0,201,177,.25)}
+.diff-med{background:var(--orange-dim);color:var(--orange);border:1px solid rgba(249,115,22,.25)}
+
+/* SECTIONS */
+.ex-section{padding:20px 24px;border-bottom:1px solid var(--border)}
+.ex-section:last-child{border-bottom:none}
+.section-label{font-family:var(--mono);font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.1em;margin-bottom:12px}
+.assignment-box{background:#0a0c11;border:1px solid var(--border2);border-left:3px solid var(--teal);border-radius:0 10px 10px 0;padding:18px 20px;font-size:14px;color:var(--text);line-height:1.7}
+.assignment-box.med{border-left-color:var(--orange)}
+.req-list{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.req{display:flex;gap:10px;font-size:13px;color:var(--text2)}
+.req::before{content:'▸';color:var(--teal);flex-shrink:0}
+.req.orange::before{color:var(--orange)}
+
+/* CODE */
+pre{background:#0a0c11;border:1px solid var(--border);border-radius:10px;padding:16px 18px;overflow-x:auto;font-family:var(--mono);font-size:13px;line-height:1.7;margin:10px 0}
+.code-header{background:#0a0c11;border:1px solid var(--border);border-bottom:none;border-radius:10px 10px 0 0;padding:7px 14px;display:flex;align-items:center;justify-content:space-between}
+.code-header+pre{border-radius:0 0 10px 10px;margin-top:0}
+.code-header .lang{font-family:var(--mono);font-size:10px;color:var(--teal);letter-spacing:.08em}
+.code-header .fname{font-family:var(--mono);font-size:11px;color:var(--text3)}
+.kw{color:#c792ea}.fn{color:#82aaff}.st{color:#c3e88d}.cm{color:#546e7a;font-style:italic}
+.nb{color:#ffcb6b}.op{color:#89ddff}.num{color:#f78c6c}.dec{color:var(--orange)}
+
+/* EXPLANATION TABLE */
+.explain-table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px}
+.explain-table th{font-family:var(--mono);font-size:10px;color:var(--text3);text-align:left;padding:7px 12px;border-bottom:1px solid var(--border);text-transform:uppercase;letter-spacing:.06em;background:var(--bg3)}
+.explain-table td{padding:9px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+.explain-table tr:last-child td{border-bottom:none}
+.explain-table tr:hover td{background:rgba(255,255,255,.02)}
+.code-cell{font-family:var(--mono);color:var(--teal);font-size:12px}
+.explain-cell{color:var(--text2)}
+
+/* TOGGLE SOLUTION */
+.toggle-btn{display:flex;align-items:center;gap:8px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:10px 16px;cursor:pointer;font-size:13px;font-family:var(--sans);color:var(--text2);width:100%;text-align:left;transition:.15s}
+.toggle-btn:hover{background:var(--border);color:var(--text)}
+.toggle-btn .arrow{font-size:10px;transition:.2s;margin-left:auto}
+.toggle-btn.open .arrow{transform:rotate(90deg)}
+.solution-wrap{display:none;margin-top:12px}
+.solution-wrap.open{display:block}
+
+/* OUTPUT BOX */
+.output-box{background:#080a10;border:1px solid var(--border);border-radius:8px;padding:14px 16px;font-family:var(--mono);font-size:12.5px;color:#a8ff78;margin-top:8px}
+.output-label{font-size:10px;color:var(--text3);margin-bottom:6px;text-transform:uppercase;letter-spacing:.08em}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:var(--bg2)}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+</style>
+</head>
+<body>
+<aside id="sidebar">
+  <div class="sidebar-header">
+    <div class="course-tag">Python 102</div>
+    <h1>Session 3 — Exercise Guide</h1>
+    <div class="badge-row">
+      <span class="badge badge-teal">3 Easy</span>
+      <span class="badge badge-orange">2 Medium</span>
+    </div>
+  </div>
+  <nav>
+    <div class="nav-section">Exercises</div>
+    <a href="#e1" class="active" onclick="setActive(this)"><span class="num">E1</span><span style="flex:1">Sort &amp; Filter Products</span><span class="diff-dot dot-easy"></span></a>
+    <a href="#e2" onclick="setActive(this)"><span class="num">E2</span><span style="flex:1">apply_to_all()</span><span class="diff-dot dot-easy"></span></a>
+    <a href="#e3" onclick="setActive(this)"><span class="num">E3</span><span style="flex:1">Use the Timer Decorator</span><span class="diff-dot dot-easy"></span></a>
+    <a href="#e4" onclick="setActive(this)"><span class="num">E4</span><span style="flex:1">Logging Decorator</span><span class="diff-dot dot-med"></span></a>
+    <a href="#e5" onclick="setActive(this)"><span class="num">E5</span><span style="flex:1">Validation Decorator</span><span class="diff-dot dot-med"></span></a>
+    <div class="nav-section">Legend</div>
+    <div style="display:flex;flex-direction:column;gap:6px;padding:4px 10px">
+      <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text2)"><span class="diff-dot dot-easy"></span> Easy — core topic practice</div>
+      <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text2)"><span class="diff-dot dot-med"></span> Medium — applying + combining</div>
+    </div>
+  </nav>
+  <div class="sidebar-footer">Session 3 · <span>5 exercises</span></div>
+</aside>
+
+<main id="main">
+  <div class="page-header">
+    <div class="breadcrumb">Python 102 <span>›</span> Session 3 <span>›</span> Exercises</div>
+    <h2>Functions as Tools — Exercises</h2>
+    <p class="subtitle">5 exercises covering lambdas, map/filter, sorted(), *args/**kwargs, and decorators</p>
+    <div class="stats-row">
+      <span class="stat"><strong>5</strong> exercises</span>
+      <span class="stat"><strong>3</strong> easy · <strong>2</strong> medium</span>
+      <span class="stat"><strong>~45 min</strong> estimated</span>
+    </div>
+  </div>
+
+  <!-- ──────────────────────────────────── E1 ─────────────────────────── -->
+  <div class="exercise" id="e1">
+    <div class="ex-header">
+      <div class="ex-num ex-num-easy">E1</div>
+      <div class="ex-meta">
+        <h3>Sort &amp; Filter Products with Lambdas</h3>
+        <div class="topic-row">
+          <span class="topic-tag">lambda</span>
+          <span class="topic-tag">filter()</span>
+          <span class="topic-tag">sorted() with key=</span>
+        </div>
+      </div>
+      <span class="diff-badge diff-easy">Easy</span>
+    </div>
+
+    <div class="ex-section">
+      <div class="section-label">Assignment</div>
+      <div class="assignment-box">
+        <p>You are given a list of products. Your job is to use <strong>lambda functions</strong> with <code>filter()</code> and <code>sorted()</code> to answer three queries about the catalog.</p>
+        <div class="req-list">
+          <div class="req">Filter the list to keep only products with a price strictly greater than <strong>$30</strong>.</div>
+          <div class="req">Sort the original list by price from <strong>lowest to highest</strong>.</div>
+          <div class="req">Sort the original list by product name <strong>alphabetically</strong>, case-insensitive.</div>
+        </div>
+        <p style="margin-top:12px;font-size:13px;color:var(--text3)">Use only lambda functions — no <code>def</code>. Wrap all results in <code>list()</code> and print them.</p>
+      </div>
+<pre>products = [
+    {"name": "Shirt",  "price": 25},
+    {"name": "Shoes",  "price": 80},
+    {"name": "Hat",    "price": 15},
+    {"name": "Bag",    "price": 120},
+    {"name": "Watch",  "price": 35},
+    {"name": "belt",   "price": 18},
+]</pre>
+    </div>
+
+    <div class="ex-section">
+      <button class="toggle-btn" onclick="toggle(this)">
+        ▶ Show Solution &amp; Explanation <span class="arrow">›</span>
+      </button>
+      <div class="solution-wrap">
+        <div class="code-header"><span class="lang">PYTHON</span><span class="fname">solution_e1.py</span></div>
+<pre>products = [
+    {<span class="st">"name"</span>: <span class="st">"Shirt"</span>,  <span class="st">"price"</span>: <span class="num">25</span>},
+    {<span class="st">"name"</span>: <span class="st">"Shoes"</span>,  <span class="st">"price"</span>: <span class="num">80</span>},
+    {<span class="st">"name"</span>: <span class="st">"Hat"</span>,    <span class="st">"price"</span>: <span class="num">15</span>},
+    {<span class="st">"name"</span>: <span class="st">"Bag"</span>,    <span class="st">"price"</span>: <span class="num">120</span>},
+    {<span class="st">"name"</span>: <span class="st">"Watch"</span>,  <span class="st">"price"</span>: <span class="num">35</span>},
+    {<span class="st">"name"</span>: <span class="st">"belt"</span>,   <span class="st">"price"</span>: <span class="num">18</span>},
+]
+
+<span class="cm"># 1. Filter: price > 30</span>
+expensive = <span class="fn">list</span>(<span class="fn">filter</span>(<span class="kw">lambda</span> p: p[<span class="st">"price"</span>] &gt; <span class="num">30</span>, products))
+
+<span class="cm"># 2. Sort by price (ascending)</span>
+by_price = <span class="fn">sorted</span>(products, key=<span class="kw">lambda</span> p: p[<span class="st">"price"</span>])
+
+<span class="cm"># 3. Sort by name alphabetically, case-insensitive</span>
+by_name = <span class="fn">sorted</span>(products, key=<span class="kw">lambda</span> p: p[<span class="st">"name"</span>].lower())
+
+<span class="fn">print</span>(<span class="st">"Expensive:"</span>, [p[<span class="st">"name"</span>] <span class="kw">for</span> p <span class="kw">in</span> expensive])
+<span class="fn">print</span>(<span class="st">"By price:"</span>,   [p[<span class="st">"name"</span>] <span class="kw">for</span> p <span class="kw">in</span> by_price])
+<span class="fn">print</span>(<span class="st">"By name:"</span>,    [p[<span class="st">"name"</span>] <span class="kw">for</span> p <span class="kw">in</span> by_name])</pre>
+        <div class="output-label">Expected Output</div>
+        <div class="output-box">Expensive: ['Shoes', 'Bag', 'Watch']
+By price:  ['Hat', 'belt', 'Shirt', 'Watch', 'Shoes', 'Bag']
+By name:   ['Bag', 'belt', 'Hat', 'Shirt', 'Shoes', 'Watch']</div>
+        <div class="section-label" style="margin-top:16px">Line-by-Line Explanation</div>
+        <table class="explain-table">
+          <tr><th>Code</th><th>What it does</th></tr>
+          <tr><td class="code-cell">lambda p: p["price"] &gt; 30</td><td class="explain-cell">Defines an anonymous function that takes one product dict <code>p</code> and returns <code>True</code> if its price exceeds 30. <code>filter()</code> passes each product through this test and keeps only the ones that return <code>True</code>.</td></tr>
+          <tr><td class="code-cell">list(filter(...))</td><td class="explain-cell"><code>filter()</code> returns a lazy iterator — not a list. Wrapping in <code>list()</code> forces it to evaluate immediately so you can print and use the results right away.</td></tr>
+          <tr><td class="code-cell">key=lambda p: p["price"]</td><td class="explain-cell">Tells <code>sorted()</code> to use the "price" field of each dict as the value to compare. Without <code>key=</code>, Python wouldn't know which field to sort dicts by.</td></tr>
+          <tr><td class="code-cell">p["name"].lower()</td><td class="explain-cell">Converts the name to lowercase before comparing. Without this, uppercase letters sort before lowercase ones — "belt" would come after "Shirt" because lowercase 'b' has a higher Unicode value than uppercase 'S'.</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ──────────────────────────────────── E2 ─────────────────────────── -->
+  <div class="exercise" id="e2">
+    <div class="ex-header">
+      <div class="ex-num ex-num-easy">E2</div>
+      <div class="ex-meta">
+        <h3>Write apply_to_all(items, func)</h3>
+        <div class="topic-row">
+          <span class="topic-tag">functions as values</span>
+          <span class="topic-tag">map()</span>
+          <span class="topic-tag">higher-order functions</span>
+        </div>
+      </div>
+      <span class="diff-badge diff-easy">Easy</span>
+    </div>
+
+    <div class="ex-section">
+      <div class="section-label">Assignment</div>
+      <div class="assignment-box">
+        <p>Write a function called <code>apply_to_all(items, func)</code> that takes a list and a function, applies the function to every item, and returns a new list with the results.</p>
+        <div class="req-list">
+          <div class="req">Do <strong>not</strong> use <code>map()</code> — implement the transformation manually with a loop or list comprehension.</div>
+          <div class="req">Test it three times: once to double prices, once to uppercase names, once to mark items as "on sale" if price &lt; 30.</div>
+          <div class="req">Print all three results.</div>
+        </div>
+        <p style="margin-top:12px;font-size:13px;color:var(--text3)">The key insight: <code>func</code> is just a parameter — you can pass any function into it.</p>
+      </div>
+<pre>prices = [10, 25, 50, 80, 15]
+names  = ["shirt", "shoes", "hat", "bag", "watch"]</pre>
+    </div>
+
+    <div class="ex-section">
+      <button class="toggle-btn" onclick="toggle(this)">
+        ▶ Show Solution &amp; Explanation <span class="arrow">›</span>
+      </button>
+      <div class="solution-wrap">
+        <div class="code-header"><span class="lang">PYTHON</span><span class="fname">solution_e2.py</span></div>
+<pre>prices = [<span class="num">10</span>, <span class="num">25</span>, <span class="num">50</span>, <span class="num">80</span>, <span class="num">15</span>]
+names  = [<span class="st">"shirt"</span>, <span class="st">"shoes"</span>, <span class="st">"hat"</span>, <span class="st">"bag"</span>, <span class="st">"watch"</span>]
+
+<span class="kw">def</span> <span class="fn">apply_to_all</span>(items, func):
+    <span class="kw">return</span> [func(item) <span class="kw">for</span> item <span class="kw">in</span> items]
+
+<span class="cm"># Test 1: double each price</span>
+doubled = apply_to_all(prices, <span class="kw">lambda</span> x: x * <span class="num">2</span>)
+<span class="fn">print</span>(<span class="st">"Doubled:"</span>, doubled)
+
+<span class="cm"># Test 2: uppercase all names</span>
+uppercased = apply_to_all(names, <span class="fn">str</span>.upper)
+<span class="fn">print</span>(<span class="st">"Uppercased:"</span>, uppercased)
+
+<span class="cm"># Test 3: mark items on sale (price < 30)</span>
+on_sale = apply_to_all(prices, <span class="kw">lambda</span> p: <span class="st">"ON SALE"</span> <span class="kw">if</span> p &lt; <span class="num">30</span> <span class="kw">else</span> <span class="st">"regular"</span>)
+<span class="fn">print</span>(<span class="st">"Sale status:"</span>, on_sale)</pre>
+        <div class="output-label">Expected Output</div>
+        <div class="output-box">Doubled:      [20, 50, 100, 160, 30]
+Uppercased:   ['SHIRT', 'SHOES', 'HAT', 'BAG', 'WATCH']
+Sale status:  ['ON SALE', 'ON SALE', 'regular', 'regular', 'ON SALE']</div>
+        <div class="section-label" style="margin-top:16px">Line-by-Line Explanation</div>
+        <table class="explain-table">
+          <tr><th>Code</th><th>What it does</th></tr>
+          <tr><td class="code-cell">def apply_to_all(items, func):</td><td class="explain-cell"><code>func</code> is a regular parameter — it just happens to hold a function. This is called a higher-order function: a function that takes another function as input.</td></tr>
+          <tr><td class="code-cell">[func(item) for item in items]</td><td class="explain-cell">A list comprehension that calls <code>func</code> on each item and collects the results. This is functionally identical to what <code>map()</code> does internally.</td></tr>
+          <tr><td class="code-cell">str.upper</td><td class="explain-cell">Passing the <code>upper</code> method directly from the <code>str</code> class — without parentheses. Python calls it with each name as the argument automatically.</td></tr>
+          <tr><td class="code-cell">lambda p: "ON SALE" if p &lt; 30 else "regular"</td><td class="explain-cell">An inline conditional expression (ternary) inside a lambda. Returns one of two strings depending on whether the price is below 30. Equivalent to a 3-line <code>def</code> with an <code>if/else</code>.</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ──────────────────────────────────── E3 ─────────────────────────── -->
+  <div class="exercise" id="e3">
+    <div class="ex-header">
+      <div class="ex-num ex-num-easy">E3</div>
+      <div class="ex-meta">
+        <h3>Read and Use the @timer Decorator</h3>
+        <div class="topic-row">
+          <span class="topic-tag">@timer decorator</span>
+          <span class="topic-tag">functools.wraps</span>
+          <span class="topic-tag">*args/**kwargs</span>
+        </div>
+      </div>
+      <span class="diff-badge diff-easy">Easy</span>
+    </div>
+
+    <div class="ex-section">
+      <div class="section-label">Assignment</div>
+      <div class="assignment-box">
+        <p>A <code>@timer</code> decorator is provided below. Your job is to <strong>read and understand it</strong>, then apply it to three different functions.</p>
+        <div class="req-list">
+          <div class="req">Apply <code>@timer</code> to a function that sums a large range of numbers.</div>
+          <div class="req">Apply <code>@timer</code> to a function that sorts a list of 10,000 random numbers.</div>
+          <div class="req">Verify that <code>func.__name__</code> still returns the original function name (not <code>"wrapper"</code>) — print it to confirm.</div>
+        </div>
+      </div>
+<pre>import time, functools
+
+def timer(func):
+    @functools.wraps(func)
+    def wrapper(*args, **kwargs):
+        start = time.time()
+        result = func(*args, **kwargs)
+        end = time.time()
+        print(f"{func.__name__} took {end - start:.4f}s")
+        return result
+    return wrapper</pre>
+    </div>
+
+    <div class="ex-section">
+      <button class="toggle-btn" onclick="toggle(this)">
+        ▶ Show Solution &amp; Explanation <span class="arrow">›</span>
+      </button>
+      <div class="solution-wrap">
+        <div class="code-header"><span class="lang">PYTHON</span><span class="fname">solution_e3.py</span></div>
+<pre><span class="kw">import</span> time, functools, random
+
+<span class="kw">def</span> <span class="fn">timer</span>(func):
+    @functools.wraps(func)
+    <span class="kw">def</span> <span class="fn">wrapper</span>(*args, **kwargs):
+        start = time.time()
+        result = func(*args, **kwargs)
+        end = time.time()
+        <span class="fn">print</span>(<span class="st">f"{func.__name__} took {end - start:.4f}s"</span>)
+        <span class="kw">return</span> result
+    <span class="kw">return</span> wrapper
+
+@<span class="dec">timer</span>
+<span class="kw">def</span> <span class="fn">sum_range</span>(n):
+    <span class="kw">return</span> <span class="fn">sum</span>(<span class="fn">range</span>(n))
+
+@<span class="dec">timer</span>
+<span class="kw">def</span> <span class="fn">sort_random</span>(size):
+    nums = [random.randint(<span class="num">0</span>, <span class="num">100000</span>) <span class="kw">for</span> _ <span class="kw">in</span> <span class="fn">range</span>(size)]
+    <span class="kw">return</span> <span class="fn">sorted</span>(nums)
+
+<span class="cm"># Call the functions</span>
+result = sum_range(<span class="num">10_000_000</span>)
+<span class="fn">print</span>(<span class="st">f"Sum result: {result}"</span>)
+
+sorted_list = sort_random(<span class="num">10_000</span>)
+<span class="fn">print</span>(<span class="st">f"First 5: {sorted_list[:5]}"</span>)
+
+<span class="cm"># Verify __name__ preservation</span>
+<span class="fn">print</span>(<span class="st">f"sum_range.__name__ = {sum_range.__name__}"</span>)    <span class="cm"># sum_range ✓</span>
+<span class="fn">print</span>(<span class="st">f"sort_random.__name__ = {sort_random.__name__}"</span>) <span class="cm"># sort_random ✓</span></pre>
+        <div class="output-label">Expected Output (times vary)</div>
+        <div class="output-box">sum_range took 0.2134s
+Sum result: 49999995000000
+sort_random took 0.0082s
+First 5: [3, 17, 42, ...]
+sum_range.__name__ = sum_range
+sort_random.__name__ = sort_random</div>
+        <div class="section-label" style="margin-top:16px">Line-by-Line Explanation</div>
+        <table class="explain-table">
+          <tr><th>Code</th><th>What it does</th></tr>
+          <tr><td class="code-cell">@timer</td><td class="explain-cell">Syntactic sugar for <code>sum_range = timer(sum_range)</code>. The original function is replaced by the <code>wrapper</code> returned from <code>timer()</code>.</td></tr>
+          <tr><td class="code-cell">wrapper(*args, **kwargs)</td><td class="explain-cell">The wrapper accepts any combination of positional and keyword arguments. It then passes them through to the original function with <code>func(*args, **kwargs)</code> — so the decorator works on any function, no matter its signature.</td></tr>
+          <tr><td class="code-cell">@functools.wraps(func)</td><td class="explain-cell">Copies <code>__name__</code>, <code>__doc__</code>, and other metadata from <code>func</code> onto <code>wrapper</code>. Without this, <code>sum_range.__name__</code> would return <code>"wrapper"</code> instead of <code>"sum_range"</code>.</td></tr>
+          <tr><td class="code-cell">return result</td><td class="explain-cell">The wrapper must return the original function's return value — otherwise calling <code>sum_range(n)</code> would return <code>None</code> even though the sum was computed internally.</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ──────────────────────────────────── E4 ─────────────────────────── -->
+  <div class="exercise" id="e4">
+    <div class="ex-header">
+      <div class="ex-num ex-num-med">E4</div>
+      <div class="ex-meta">
+        <h3>Write a Logging Decorator from Scratch</h3>
+        <div class="topic-row">
+          <span class="topic-tag">decorators</span>
+          <span class="topic-tag">*args/**kwargs</span>
+          <span class="topic-tag">closures</span>
+        </div>
+      </div>
+      <span class="diff-badge diff-med">Medium</span>
+    </div>
+
+    <div class="ex-section">
+      <div class="section-label">Assignment</div>
+      <div class="assignment-box med">
+        <p>Build a <code>@log_call</code> decorator <strong>from scratch</strong> — without any starter code. It should print a structured log line every time the decorated function is called.</p>
+        <div class="req-list">
+          <div class="req orange">Print the function name, the arguments it was called with, and the value it returned.</div>
+          <div class="req orange">Use <code>functools.wraps</code> to preserve function metadata.</div>
+          <div class="req orange">Apply it to at least 2 functions: one that takes only positional args and one that takes keyword args.</div>
+          <div class="req orange">Stretch: Also log the call to a file called <code>call_log.txt</code>.</div>
+        </div>
+        <p style="margin-top:12px;font-size:13px;color:var(--text3)">Expected log format: <code>CALL add(3, 5) → 8</code></p>
+      </div>
+    </div>
+
+    <div class="ex-section">
+      <button class="toggle-btn" onclick="toggle(this)">
+        ▶ Show Solution &amp; Explanation <span class="arrow">›</span>
+      </button>
+      <div class="solution-wrap">
+        <div class="code-header"><span class="lang">PYTHON</span><span class="fname">solution_e4.py</span></div>
+<pre><span class="kw">import</span> functools
+
+<span class="kw">def</span> <span class="fn">log_call</span>(func):
+    @functools.wraps(func)
+    <span class="kw">def</span> <span class="fn">wrapper</span>(*args, **kwargs):
+        <span class="cm"># Build a human-readable args string</span>
+        args_str = <span class="st">", "</span>.join(<span class="fn">repr</span>(a) <span class="kw">for</span> a <span class="kw">in</span> args)
+        kwargs_str = <span class="st">", "</span>.join(<span class="st">f"{k}={repr(v)}"</span> <span class="kw">for</span> k, v <span class="kw">in</span> kwargs.items())
+        all_args = <span class="st">", "</span>.join(<span class="fn">filter</span>(<span class="nb">None</span>, [args_str, kwargs_str]))
+
+        result = func(*args, **kwargs)
+        log_line = <span class="st">f"CALL {func.__name__}({all_args}) → {repr(result)}"</span>
+        <span class="fn">print</span>(log_line)
+
+        <span class="cm"># Stretch: also write to file</span>
+        <span class="kw">with</span> <span class="fn">open</span>(<span class="st">"call_log.txt"</span>, <span class="st">"a"</span>) <span class="kw">as</span> f:
+            f.write(log_line + <span class="st">"\n"</span>)
+
+        <span class="kw">return</span> result
+    <span class="kw">return</span> wrapper
+
+
+@<span class="dec">log_call</span>
+<span class="kw">def</span> <span class="fn">add</span>(a, b):
+    <span class="kw">return</span> a + b
+
+@<span class="dec">log_call</span>
+<span class="kw">def</span> <span class="fn">greet</span>(name, greeting=<span class="st">"Hello"</span>):
+    <span class="kw">return</span> <span class="st">f"{greeting}, {name}!"</span>
+
+add(<span class="num">3</span>, <span class="num">5</span>)
+add(<span class="num">10</span>, <span class="num">20</span>)
+greet(<span class="st">"Karim"</span>)
+greet(<span class="st">"Alice"</span>, greeting=<span class="st">"Hi"</span>)</pre>
+        <div class="output-label">Expected Output</div>
+        <div class="output-box">CALL add(3, 5) → 8
+CALL add(10, 20) → 30
+CALL greet('Karim') → 'Hello, Karim!'
+CALL greet('Alice', greeting='Hi') → 'Hi, Alice!'</div>
+        <div class="section-label" style="margin-top:16px">Line-by-Line Explanation</div>
+        <table class="explain-table">
+          <tr><th>Code</th><th>What it does</th></tr>
+          <tr><td class="code-cell">", ".join(repr(a) for a in args)</td><td class="explain-cell">Builds a comma-separated string of all positional arguments. <code>repr()</code> adds quotes around strings so <code>"Karim"</code> shows as <code>'Karim'</code> in the log — making it clear the value is a string.</td></tr>
+          <tr><td class="code-cell">f"{k}={repr(v)}" for k, v in kwargs.items()</td><td class="explain-cell">Formats each keyword argument as <code>key=value</code>. <code>kwargs.items()</code> iterates over the dictionary of keyword arguments as key-value pairs.</td></tr>
+          <tr><td class="code-cell">filter(None, [args_str, kwargs_str])</td><td class="explain-cell">Removes empty strings from the list before joining. If a function has no kwargs, <code>kwargs_str</code> is <code>""</code> — without this filter, you'd get a trailing comma in the log.</td></tr>
+          <tr><td class="code-cell">open("call_log.txt", "a")</td><td class="explain-cell">Opens the log file in append mode (<code>"a"</code>). Each call adds a new line without overwriting previous ones. The <code>with</code> block ensures the file is closed automatically after writing.</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ──────────────────────────────────── E5 ─────────────────────────── -->
+  <div class="exercise" id="e5">
+    <div class="ex-header">
+      <div class="ex-num ex-num-med">E5</div>
+      <div class="ex-meta">
+        <h3>Input Validation Decorator</h3>
+        <div class="topic-row">
+          <span class="topic-tag">decorators</span>
+          <span class="topic-tag">raising exceptions</span>
+          <span class="topic-tag">validation logic</span>
+        </div>
+      </div>
+      <span class="diff-badge diff-med">Medium</span>
+    </div>
+
+    <div class="ex-section">
+      <div class="section-label">Assignment</div>
+      <div class="assignment-box med">
+        <p>Build a <code>@validate_positive</code> decorator that checks all numerical arguments before the function runs. If any argument is zero or negative, it should raise a <code>ValueError</code> with a clear message — <strong>before</strong> the function executes.</p>
+        <div class="req-list">
+          <div class="req orange">Check every positional argument that is an <code>int</code> or <code>float</code>.</div>
+          <div class="req orange">Raise <code>ValueError</code> with the message: <code>"All numeric arguments must be positive. Got: -5"</code></div>
+          <div class="req orange">Apply it to a <code>divide(a, b)</code> function and a <code>calculate_area(width, height)</code> function.</div>
+          <div class="req orange">Test it with valid inputs and with invalid inputs — show both cases working correctly.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ex-section">
+      <button class="toggle-btn" onclick="toggle(this)">
+        ▶ Show Solution &amp; Explanation <span class="arrow">›</span>
+      </button>
+      <div class="solution-wrap">
+        <div class="code-header"><span class="lang">PYTHON</span><span class="fname">solution_e5.py</span></div>
+<pre><span class="kw">import</span> functools
+
+<span class="kw">def</span> <span class="fn">validate_positive</span>(func):
+    @functools.wraps(func)
+    <span class="kw">def</span> <span class="fn">wrapper</span>(*args, **kwargs):
+        <span class="cm"># Check every numeric positional argument</span>
+        <span class="kw">for</span> arg <span class="kw">in</span> args:
+            <span class="kw">if</span> <span class="fn">isinstance</span>(arg, (int, float)) <span class="kw">and</span> arg &lt;= <span class="num">0</span>:
+                <span class="kw">raise</span> <span class="fn">ValueError</span>(
+                    <span class="st">f"All numeric arguments must be positive. Got: {arg}"</span>
+                )
+        <span class="kw">return</span> func(*args, **kwargs)
+    <span class="kw">return</span> wrapper
+
+
+@<span class="dec">validate_positive</span>
+<span class="kw">def</span> <span class="fn">divide</span>(a, b):
+    <span class="kw">return</span> a / b
+
+@<span class="dec">validate_positive</span>
+<span class="kw">def</span> <span class="fn">calculate_area</span>(width, height):
+    <span class="kw">return</span> width * height
+
+
+<span class="cm"># Valid inputs — should work fine</span>
+<span class="fn">print</span>(divide(<span class="num">10</span>, <span class="num">2</span>))              <span class="cm"># 5.0</span>
+<span class="fn">print</span>(calculate_area(<span class="num">4</span>, <span class="num">6</span>))       <span class="cm"># 24</span>
+
+<span class="cm"># Invalid inputs — should raise ValueError</span>
+<span class="kw">try</span>:
+    divide(<span class="num">10</span>, <span class="op">-</span><span class="num">2</span>)
+<span class="kw">except</span> <span class="fn">ValueError</span> <span class="kw">as</span> e:
+    <span class="fn">print</span>(<span class="st">f"Caught: {e}"</span>)
+
+<span class="kw">try</span>:
+    calculate_area(<span class="num">5</span>, <span class="num">0</span>)
+<span class="kw">except</span> <span class="fn">ValueError</span> <span class="kw">as</span> e:
+    <span class="fn">print</span>(<span class="st">f"Caught: {e}"</span>)</pre>
+        <div class="output-label">Expected Output</div>
+        <div class="output-box">5.0
+24
+Caught: All numeric arguments must be positive. Got: -2
+Caught: All numeric arguments must be positive. Got: 0</div>
+        <div class="section-label" style="margin-top:16px">Line-by-Line Explanation</div>
+        <table class="explain-table">
+          <tr><th>Code</th><th>What it does</th></tr>
+          <tr><td class="code-cell">for arg in args:</td><td class="explain-cell">Iterates over every positional argument passed to the function. Thanks to <code>*args</code>, this works regardless of how many arguments the decorated function takes.</td></tr>
+          <tr><td class="code-cell">isinstance(arg, (int, float))</td><td class="explain-cell">Checks if the argument is a number before comparing it. This prevents the decorator from accidentally raising an error when a string or list is passed as an argument.</td></tr>
+          <tr><td class="code-cell">arg &lt;= 0</td><td class="explain-cell">Catches both negative numbers and zero. The requirement said "positive," which means strictly greater than zero — so zero is also invalid.</td></tr>
+          <tr><td class="code-cell">raise ValueError(...)</td><td class="explain-cell">Stops execution immediately and surfaces the error to the caller. The function body never runs if this line executes. The <code>try/except</code> block in the test code catches and prints this error gracefully.</td></tr>
+          <tr><td class="code-cell">return func(*args, **kwargs)</td><td class="explain-cell">Only reached if all arguments passed validation. At this point, the decorator "steps aside" and lets the original function run normally with all its original arguments.</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</main>
+<script>
+function setActive(el){
+  document.querySelectorAll('nav a').forEach(a=>a.classList.remove('active'));
+  el.classList.add('active');
+}
+function toggle(btn){
+  btn.classList.toggle('open');
+  const wrap = btn.nextElementSibling;
+  wrap.classList.toggle('open');
+  btn.childNodes[0].textContent = wrap.classList.contains('open')
+    ? '▼ Hide Solution  ' : '▶ Show Solution & Explanation ';
+}
+</script>
+</body>
+</html>
